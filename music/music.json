@@ -1,0 +1,77 @@
+{
+ "rate": 48000,
+ "stings": {
+  "fanfare": [
+   0,
+   3.9
+  ],
+  "friend": [
+   4,
+   1.5
+  ],
+  "found": [
+   5.6,
+   0.95
+  ]
+ },
+ "pieces": {
+  "garage": {
+   "file": "garage.m4a",
+   "sting": "sting-c.m4a",
+   "start": 9600,
+   "end": 2663808,
+   "bar": 110592,
+   "cues": [
+    0,
+    8,
+    16
+   ]
+  },
+  "town": {
+   "file": "town.m4a",
+   "sting": "sting-bb.m4a",
+   "start": 9600,
+   "end": 3941760,
+   "bar": 98304,
+   "cues": [
+    0,
+    8,
+    16,
+    24,
+    32
+   ]
+  },
+  "coast": {
+   "file": "coast.m4a",
+   "sting": "sting-a.m4a",
+   "start": 9600,
+   "end": 4433280,
+   "bar": 92160,
+   "cues": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40
+   ],
+   "boost": "coast-boost.m4a"
+  },
+  "mountain": {
+   "file": "mountain.m4a",
+   "sting": "sting-d.m4a",
+   "start": 9600,
+   "end": 4208640,
+   "bar": 87480,
+   "cues": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40
+   ],
+   "boost": "mountain-boost.m4a"
+  }
+ }
+}

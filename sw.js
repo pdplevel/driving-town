@@ -1,0 +1,9 @@
+// Keeps the whole game on the iPad so it plays without internet. Each build has its own store, so files never mix between versions.
+const VERSION = 'driving-676953fc81', FILES = ["./", "audio.js", "boarding.js", "camera.js", "car.js", "content.js", "effects.js", "f1.js", "guides.js", "hoops.js", "houses.js", "icon-180.png", "icon-512.png", "icon-mask-512.png", "icons.js", "index.html", "kit.js", "land.js", "lib/three.core.min.js", "lib/three.module.min.js", "loft.js", "main.js", "manifest.webmanifest", "music.js", "music/coast-boost.m4a", "music/coast.m4a", "music/garage.m4a", "music/mountain-boost.m4a", "music/mountain.m4a", "music/music.json", "music/sting-a.m4a", "music/sting-bb.m4a", "music/sting-c.m4a", "music/sting-d.m4a", "music/town.m4a", "open.js", "p4.js", "people.js", "plants.js", "props.js", "sim.js", "sky.js", "smash.js", "sounds.js", "sounds/car.mp3", "sounds/effects.mp3", "sounds/f1.mp3", "sounds/index.json", "sounds/p4.mp3", "sounds/places.mp3", "sounds/suv.mp3", "sounds/truck.mp3", "store.js", "suv.js", "town.js", "truck.js", "voices/buddy.json", "voices/buddy.mp3"];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('driving-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return; const font = /fonts\.(googleapis|gstatic)\.com$/.test(new URL(e.request.url).hostname);
+  if (!font && new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: !font }).then(hit => hit || fetch(e.request).then(r => { if (font && r.ok) { const copy = r.clone(); caches.open('fonts').then(c => c.put(e.request, copy)); } return r; })));
+});
